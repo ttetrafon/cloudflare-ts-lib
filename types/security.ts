@@ -8,4 +8,3 @@ export type SessionRow = {
   last_seen: number;
   expires_abs: number;
 };
-

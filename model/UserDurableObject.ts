@@ -15,7 +15,7 @@ import { SessionRow } from "../types/security";
 export class UserDurableObject extends DurableObject<Env> {
   private sql: SqlStorage;
   // In-memory on purpose: lost on eviction/restart, which only opens a short replay window.
-  private seenJti = new Map<string, number>(); // <deviceId, jts>
+  private seenJti = new Map<string, number>(); // `<sid>:<jti>` (or `login:<jti>`) -> time (ms) until which the proof id is remembered
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);

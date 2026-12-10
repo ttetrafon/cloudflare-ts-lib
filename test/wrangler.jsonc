@@ -1,0 +1,16 @@
+{
+	// Test-only Worker for the workerd (vitest-plugin) tests of lib-cf. Not a deployment config.
+	"name": "lib-cf-test",
+	"main": "./worker.ts",
+	"compatibility_date": "2026-06-19",
+	"compatibility_flags": ["nodejs_compat"],
+	"durable_objects": {
+		"bindings": [
+			// Same binding name as the host project's, so `env.USER_DO` is typed by the host's generated Env
+			{ "name": "USER_DO", "class_name": "TestUserDurableObject" }
+		]
+	},
+	"migrations": [
+		{ "tag": "v1", "new_sqlite_classes": ["TestUserDurableObject"] }
+	]
+}

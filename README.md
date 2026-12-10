@@ -2,4 +2,4 @@
 
 ## Installation
 
-- Install within `/util/lib-cf`
+- Install within `/library/lib-cf`
