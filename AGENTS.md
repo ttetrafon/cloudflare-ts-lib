@@ -27,6 +27,8 @@ model/
   UserDurableObject.ts   per-user session store (DPoP + rotating refresh tokens), SQLite-backed
   UserDurableObject.test.ts          Node unit tests (node:sqlite-backed fake storage, controllable clock)
   UserDurableObject.workers.test.ts  workerd tests (real SqlStorage, RPC, alarms, eviction, concurrency)
+  EmailCodeDurableObject.ts            per-address email verification codes and tokens
+  EmailCodeDurableObject.workers.test.ts  workerd test of it
 types/
   security.ts            SessionRow (the sessions table row)
 test/
@@ -59,6 +61,10 @@ Rules specific to this class:
 - The table is created with `CREATE TABLE IF NOT EXISTS` in the constructor. A schema change therefore needs explicit `ALTER`/versioning logic, because existing objects will not re-create the table.
 
 **Host usage:** the host subclasses it and binds the subclass (`class SiUserDurableObject extends UserDurableObject {}`), exports it from the Worker entry, and declares it in `wrangler.jsonc` under `durable_objects.bindings` and `migrations` (`new_sqlite_classes`). Add project-specific behaviour in the subclass, not in this library.
+
+### `model/EmailCodeDurableObject.ts`
+
+Base class `EmailCodeDurableObject extends DurableObject<Env>`: one instance per email address (`getByName(email)`, normalised by the host). `requestCode()` returns a 6-digit code for the host to email (`cancelCode()` if delivery fails), `verifyCode(code)` exchanges it for a token, `checkToken(token)` checks that token and `clear()` forgets the address. Only hashes are stored; cooldown, per-window, attempt and lifetime limits are in `constants.ts`. The host subclasses and binds it like `UserDurableObject`.
 
 ### `cache.ts`
 

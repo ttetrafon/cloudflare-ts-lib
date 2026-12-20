@@ -7,10 +7,12 @@
 	"durable_objects": {
 		"bindings": [
 			// Same binding name as the host project's, so `env.USER_DO` is typed by the host's generated Env
-			{ "name": "USER_DO", "class_name": "TestUserDurableObject" }
+			{ "name": "USER_DO", "class_name": "TestUserDurableObject" },
+			{ "name": "EMAIL_CODE_DO", "class_name": "TestEmailCodeDurableObject" }
 		]
 	},
 	"migrations": [
-		{ "tag": "v1", "new_sqlite_classes": ["TestUserDurableObject"] }
+		{ "tag": "v1", "new_sqlite_classes": ["TestUserDurableObject"] },
+		{ "tag": "v2", "new_sqlite_classes": ["TestEmailCodeDurableObject"] }
 	]
 }
